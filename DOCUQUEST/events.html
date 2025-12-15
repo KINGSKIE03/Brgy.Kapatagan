@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barangay Kapatagan – Events</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="events.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="landingPage.css" />
+  <link rel="icon" href="assets/LOGO.PNG" type="image/x-icon" />
+  <link rel="icon" type="image/png" href="assets/Admin.png">
+</head>
+
+<body>
+  <!---------------------navbar-------------------->
+  <header class="navbar prominent-header">
+    <div class="nav-logo">
+
+    </div>
+    <button class="hamburger-menu">
+      <i class="fa fa-bars"></i>
+    </button>
+    <nav class="navbar-item">
+      <ul class="navbar-btn">
+        <li><a class="nav-btn" href="index.html">Home</a></li>
+        <li><a class="nav-btn" href="about-us.html">About Us</a></li>
+        <li>
+          <a class="nav-btn" href="index.html#SERVICE">Services<i class="fa-solid fa-caret-down"></i></a>
+          <ul class="dropdown">
+            <li>
+              <a href="">Barangay Certification<i class="fa-solid fa-caret-down"></i></a>
+              <ul class="certification-dropdown">
+                <li><a href="4ps-validation.html">4P's Validation</a></li>
+                <li><a href="Barangay Clearance.html">Barangay Clearance</a></li>
+                <li><a href="Certificate of Indigency.html">Certificate of Indigency</a></li>
+                <li><a href="Solo Parent Id.html">Solo Parent ID</a></li>
+                <li><a href="Residency Certificate.html">Residency Certificate</a></li>
+                <li><a href="Business Permit.html">Business Permit</a></li>
+                <li><a href="Late Birth Registration.html">Late Birth Registration</a></li>
+                <li><a href="Senior Citizen Id.html">Senior Citizen ID</a></li>
+                <link rel="icon" href="assets/LOGO.PNG" type="image/x-icon" />
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <ul class="officials-dropdown">
+          <li>
+            <a href="officials-brgy-kapatagan.html" class="nav-btn" href="">Brgy. Officials <i
+                class="fa-solid fa-caret-down"></i></a>
+            <ul class="brgy-officials">
+              <li>
+                <a href="officials-brgy-kapatagan.html">brgy. kapatagan</a>
+              </li>
+
+            </ul>
+          </li>
+        </ul>
+        <li><a class="nav-btn" href="events.html">Events</a></li>
+        <li><a class="nav-btn" href="login.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!---------------------navbar end-------------------->
+  <!---------------------sidebar-------------------->
+  <aside class="sidebar">
+    <button class="exit-btn">
+      <i class="fa-solid fa-xmark" style="color: #ffffff"></i>
+    </button>
+    <nav class="sidebar-item">
+      <ul class="sidebar-btn">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about-us.html">About Us</a></li>
+        <li>
+          <a class="side-btn" href="">Services<i class="fa-solid fa-caret-down"></i></a>
+          <ul class="side-dropdown">
+            <li>
+              <a href="">Barangay Certification<i class="fa-solid fa-caret-down"></i></a>
+              <ul class="certification-sidedropdown">
+                <li><a href="4ps-validation.html">4P's Validation</a></li>
+                <li><a href="Barangay Clearance.html">Barangay Clearance</a></li>
+                <li><a href="Certificate of Indigency.html">Certificate of Indigency</a></li>
+                <li><a href="Solo Parent Id.html">Solo Parent ID</a></li>
+                <li><a href="Residency Certificate.html">Residency Certificate</a></li>
+                <li><a href="Business Permit.html">Business Permit</a></li>
+                <li><a href="Late Birth Registration.html">Late Birth Registration</a></li>
+                <li><a href="Senior Citizen Id.html">Senior Citizen ID</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="">Brgy. Officials <i class="fa-solid fa-caret-down"></i></a>
+          <ul class="side-dropdown">
+            <li><a href="officials-brgy-kapatagan.html">brgy. kapatagan</a></li>
+          </ul>
+        </li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="login.html">Admin</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Events Hero -->
+  <div class="event-hero" style="background: #0047AB; color: #ffffff; padding: 40px 0; text-align: center;">
+    <h1>UPCOMING EVENTS</h1>
+  </div>
+
+  <!-- Events Section -->
+  <div class="event-container">
+    <div class="calendar-shell">
+      <div class="calendar-header">
+        <button class="cal-nav" id="prevMonth" aria-label="Previous month"><i
+            class="fa-solid fa-chevron-left"></i></button>
+        <div class="calendar-month" id="calendarMonth">Loading...</div>
+        <button class="cal-nav" id="nextMonth" aria-label="Next month"><i
+            class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <div class="calendar-grid" id="calendarGrid">
+        <!-- calendar days injected by JS -->
+      </div>
+    </div>
+
+    <div class="day-panel">
+      <div class="day-panel__header">
+        <h3 id="selectedDateLabel">Select a day to view events</h3>
+        <p class="day-panel__note">Click a date on the calendar to see full details.</p>
+      </div>
+      <div class="day-events" id="dayEventsList">
+        <p class="muted">Loading events...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Modal -->
+  <div class="event-modal hidden" id="eventModal">
+    <div class="event-modal__content" id="eventModalContent">
+      <button class="event-modal__close" id="closeEventModal" aria-label="Close"><i
+          class="fa-solid fa-xmark"></i></button>
+      <div class="event-modal__body" id="eventModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-items">
+      <div class="footer-icons">
+        <a href="https://www.facebook.com/KapataganLaakDDO"><i class="fa-brands fa-facebook"></i> KAPATAGAN FACEBOOK
+        </a>
+        <a href="https://www.instagram.com/itsmeking03._/"><i class="fa-brands fa-instagram"></i> KAPATAGAN INSTAGRAM
+        </a>
+        <a href=""><i class="fa-duotone fa-solid fa-phone"></i> NO. 09534890986 </a>
+      </div>
+      <div class="footer-allRights">
+        <h2 style="font-weight: bold;">© Start, 2025. All rights reserved.</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="events.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,558 @@
+/* Reset & Fonts */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f0f6ff;
+  color: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+.text-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 30px;
+  background: #0047AB;
+  color: white;
+}
+.text-top img {
+  height: 80px;
+  width: auto;
+}
+.text-top h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* Layout */
+.admin-items {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 90px);
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sideMenu {
+  width: 220px;
+  background: white;
+  border-right: 1px solid #ddd;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.side-text button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 15px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s;
+  color: #333;
+  font-weight: 600;
+}
+.side-text button:hover {
+  background: #1B56FD;
+  color: white;
+}
+.side-text i {
+  font-size: 18px;
+}
+
+/* Dashboard */
+.dashboard {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+  position: relative;
+}
+.card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #0d6efd;
+}
+
+/* Sections */
+.section {
+  display: none;
+}
+.section.active {
+  display: block;
+}
+
+/* Resident Box */
+.resident-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: flex-start;
+}
+
+.resident-items {
+  flex: 1 1 150px;
+  text-align: center;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.resident-items:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.resident-items h3 {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0d6efd;
+}
+
+/* Circle Avatar */
+.circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0d6efd, #4caf50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+.resident-items:hover .circle {
+  transform: scale(1.1);
+}
+
+/* Tables */
+.residents-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.residents-table th {
+  background: #f0f6ff;
+  color: #0d6efd;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 15px;
+  border-bottom: 3px solid #0d6efd;
+  border-radius: 8px;
+}
+.residents-table td {
+  background: white;
+  padding: 12px 15px;
+  color: #333;
+  border: 1.5px solid #ccc;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+.residents-table tr:hover td {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transform: translateY(-3px);
+  border-color: #0d6efd;
+}
+#addResidentForm {
+  display: flex;
+  flex-direction: column; /* stack vertically */
+}
+
+#addResidentForm input,
+#addResidentForm select,
+#addResidentForm label {
+  margin-right: 8px; /* space between each field */
+  margin-bottom: 6px; /* space between rows */
+  border-radius: 3px;
+}
+#addResidentForm button {
+  margin-top: 10px; /* gap before Save button */
+}
+
+
+/* Scrollable professional boxes */
+.scrollable {
+  max-height: 550px;
+  overflow-y: auto;
+  padding-right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Professional Request/Event Cards */
+.request-card {
+  background: #f2f1f1;
+  padding: 18px 20px;
+  border-radius: 12px;
+  box-shadow: 5 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+.request-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+.request-card div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 15px;
+  align-items: center;
+}
+.request-card div span.label {
+  font-weight: 600;
+  color: #0d6efd;
+  min-width: 110px;
+}
+.request-card .action-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  justify-content: flex-start;
+}
+.request-card .delete-resident-btn {
+  background-color: #e74c3c;
+  color: white;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+}
+.request-card .delete-resident-btn:hover {
+  background-color: #c0392b;
+  transform: scale(1.05);
+}
+
+/* Buttons */
+#addEventForm {
+  display: flex;
+  flex-direction: column; /* stack vertically */
+}
+
+#addEventForm input,
+#addEventForm textarea {
+  padding: 8px;
+  border-radius: 3px;
+}
+
+#addEventForm .add-btn:hover {
+  background-color: #45a049;
+}
+
+.add-btn {
+  background-color: #4caf50;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+  background-color: #45a049;
+  transform: scale(1.05);
+}
+.no-underline {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Events calendar & forms */
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.event-form {
+  background: #f8f9ff;
+  border: 1px solid #e1e6f5;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.event-form input[type="text"],
+.event-form input[type="date"] {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #c9d4f5;
+  font-size: 14px;
+}
+
+.event-form__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.add-btn.secondary {
+  background: #6c757d;
+}
+
+.admin-calendar-wrapper {
+  margin-top: 14px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 16px;
+  width: 100%;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.calendar-month {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0047AB;
+}
+
+.cal-nav {
+  background: #0047AB;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.cal-nav:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 71, 171, 0.25);
+  background: #003a8f;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-weight: 700;
+  color: #0047AB;
+  padding: 6px 0;
+  background: #eef3ff;
+  border-radius: 8px;
+}
+
+.calendar-cell {
+  background: #f8f9ff;
+  border: 1px solid #e1e6f5;
+  border-radius: 12px;
+  min-height: 86px;
+  padding: 10px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calendar-cell:hover {
+  border-color: #0047AB;
+  box-shadow: 0 6px 16px rgba(0, 71, 171, 0.1);
+}
+
+.calendar-cell.empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+  box-shadow: none;
+}
+
+.calendar-cell__date {
+  font-weight: 700;
+  color: #333;
+}
+
+.calendar-chip {
+  background: #fff;
+  border: 1px solid #cbd6f3;
+  border-radius: 8px;
+  padding: 4px 6px;
+  font-size: 0.85rem;
+  color: #0d47a1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-chip.more {
+  background: #fff4ec;
+  border-color: #f15b2a;
+  color: #c1441d;
+}
+
+.calendar-cell__dot {
+  width: 8px;
+  height: 8px;
+  background: #f15b2a;
+  border-radius: 50%;
+  display: inline-block;
+  margin-top: 6px;
+}
+
+.calendar-cell.has-event {
+  background: #eef3ff;
+  border-color: #c3d2ff;
+}
+
+.calendar-cell.selected {
+  border-color: #f15b2a;
+  background: #fff4ec;
+  box-shadow: 0 6px 14px rgba(241, 91, 42, 0.15);
+}
+
+.calendar-cell.today {
+  border-color: #39B54A;
+  box-shadow: 0 0 0 2px rgba(57, 181, 74, 0.25);
+}
+
+.day-panel {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.day-panel__header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #0047AB;
+}
+
+.day-panel__note {
+  margin: 4px 0 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.day-events {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.day-event-card {
+  background: #f9f9ff;
+  border: 1px solid #e5e7f3;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.day-event-card h4 {
+  margin: 0;
+  color: #0d6efd;
+}
+
+.day-event-card .meta {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.admin-event-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-edit,
+.btn-delete {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-edit {
+  background: #0d6efd;
+}
+
+.btn-delete {
+  background: #e74c3c;
+}
+
+.btn-edit:hover,
+.btn-delete:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+}
+
+.muted {
+  color: #777;
+}

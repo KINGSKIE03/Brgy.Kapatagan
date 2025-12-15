@@ -1,0 +1,175 @@
+.whyChoose-container {
+  background-color: var(--king-primary);
+  width: 100%;
+  min-height: 674px;
+  position: relative;
+}
+
+.why-choose {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  color: var(--king-accent);
+  gap: 40px;
+  padding: 63px 20px;
+  flex-wrap: wrap;
+}
+
+.why-choose-img {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.why-choose-img img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.why-choose-text {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.why-choose-text h2 {
+  color: var(--king-orange);
+  font-size: 64px;
+  font-weight: bold;
+  margin-bottom: 70px;
+  text-align: center;
+}
+
+.chooseUs-items {
+  font-size: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.why-choose-item {
+  display: flex;
+  width: 100%;
+  max-width: 485px;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 39px;
+}
+
+.circle {
+  width: 117px;
+  height: 117px;
+  background-color: var(--king-accent);
+  border-radius: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.why-choose-item i {
+  color: var(--king-white);
+  font-size: 54px;
+}
+
+.why-choose-item h3 {
+  color: white;
+  margin-left: 20px;
+  font-size: 32px;
+}
+
+@media (max-width: 768px) {
+  .why-choose-item {
+    gap: 15px;
+  }
+
+  .circle {
+    width: 90px;
+    height: 90px;
+  }
+
+  .why-choose-item i {
+    font-size: 40px;
+  }
+
+  .why-choose-item h3 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 576px) {
+  .why-choose-item {
+    gap: 10px;
+  }
+
+  .circle {
+    width: 70px;
+    height: 70px;
+  }
+
+  .why-choose-item i {
+    font-size: 32px;
+  }
+
+  .why-choose-item h3 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 375px) {
+  .why-choose-item {
+    gap: 8px;
+  }
+
+  .circle {
+    width: 60px;
+    height: 60px;
+  }
+
+  .why-choose-item i {
+    font-size: 28px;
+  }
+
+  .why-choose-item h3 {
+    font-size: 18px;
+  }
+}
+
+/* King of Theme palette */
+:root {
+  --king-primary: #0047ab;
+  --king-accent: #c9a54a;
+  --king-orange: #fcb53b;
+  --king-green: #39b54a;
+  --king-bg: #ffe797;
+  --king-text: #333;
+  --king-white: #ffffff;
+}
+body {
+  background: var(--king-bg);
+  color: var(--king-text);
+}
+
+.button,
+button,
+.btn {
+  background: #f6ae2d;
+}
+
+body {
+  background: #f0f6ff;
+  color: #0a0a0a;
+}
+
+.button,
+button,
+.btn {
+  background: #339af0;
+  color: white;
+}

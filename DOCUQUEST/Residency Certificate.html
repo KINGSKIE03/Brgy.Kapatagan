@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="forms.css" />
+  <link rel="stylesheet" href="footer.css" />
+  <link rel="stylesheet" href="loader.css" />
+  <link rel="stylesheet" href="toast.css" />
+  <link rel="icon" href="assets/LOGO.PNG" type="image/x-icon" />
+  <title>Residency Certificate Form</title>
+  <link rel="icon" type="image/png" href="assets/Admin.png">
+</head>
+
+<body>
+  <!---------------------navbar-------------------->
+  <header class="navbar prominent-header">
+    <div class="nav-logo">
+
+    </div>
+    <button class="hamburger-menu">
+      <i class="fa fa-bars"></i>
+    </button>
+    <nav class="navbar-item">
+      <ul class="navbar-btn">
+        <li><a class="nav-btn" href="index.html">Home</a></li>
+        <li><a class="nav-btn" href="about-us.html">About Us</a></li>
+        <li>
+          <a class="nav-btn" href="index.html#SERVICE">Services<i class="fa-solid fa-caret-down"></i></a>
+          <ul class="dropdown">
+            <li>
+              <a href="">Barangay Certification<i class="fa-solid fa-caret-down"></i></a>
+              <ul class="certification-dropdown">
+                <li><a href="4ps-validation.html">4P's Validation</a></li>
+                <li><a href="Barangay Clearance.html">Barangay Clearance</a></li>
+                <li><a href="Certificate of Indigency.html">Certificate of Indigency</a></li>
+                <li><a href="Solo Parent Id.html">Solo Parent ID</a></li>
+                <li><a href="Residency Certificate.html">Residency Certificate</a></li>
+                <li><a href="Business Permit.html">Business Permit</a></li>
+                <li><a href="Late Birth Registration.html">Late Birth Registration</a></li>
+                <li><a href="Senior Citizen Id.html">Senior Citizen ID</a></li>
+                <link rel="icon" href="assets/LOGO.PNG" type="image/x-icon" />
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <ul class="officials-dropdown">
+          <li>
+            <a href="officials-brgy-kapatagan.html" class="nav-btn">Brgy. Officials <i
+                class="fa-solid fa-caret-down"></i></a>
+            <ul class="brgy-officials">
+              <li>
+                <a href="officials-brgy-kapatagan.html">Brgy.Kapatagan</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <li><a class="nav-btn" href="events.html">Events</a></li>
+        <li><a class="nav-btn" href="login.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!---------------------navbar end-------------------->
+
+  <!---------------------sidebar-------------------->
+  <aside class="sidebar">
+    <button class="exit-btn">
+      <i class="fa-solid fa-xmark" style="color: #1e38e9"></i>
+    </button>
+    <nav class="sidebar-item">
+      <ul class="sidebar-btn">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about-us.html">About Us</a></li>
+        <li>
+          <a class="side-btn" href="">Services<i class="fa-solid fa-caret-down"></i></a>
+          <ul class="side-dropdown">
+            <li>
+              <a href="">Barangay Certification<i class="fa-solid fa-caret-down"></i></a>
+              <ul class="certification-sidedropdown">
+                <li><a href="4ps-validation.html">4P's Validation</a></li>
+                <li><a href="Barangay Clearance.html">Barangay Clearance</a></li>
+                <li><a href="Certificate of Indigency.html">Certificate of Indigency</a></li>
+                <li><a href="Solo Parent Id.html">Solo Parent ID</a></li>
+                <li><a href="Residency Certificate.html">Residency Certificate</a></li>
+                <li><a href="Business Permit.html">Business Permit</a></li>
+                <li><a href="Late Birth Registration.html">Late Birth Registration</a></li>
+                <li><a href="Senior Citizen Id.html">Senior Citizen ID</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="">Brgy. Officials <i class="fa-solid fa-caret-down"></i></a>
+          <ul class="side-dropdown">
+            <li><a href="officials-brgy-kapatagan.html">brgy. kapatagan</a></li>
+          </ul>
+        </li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="login.html">Admin</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <!---------------------navbar end-------------------->
+
+  <section class="hero">
+    <img src="assets/Admin.png" alt="Logo" class="hero-logo">
+    <div class="hero-text">
+      <h2>Barangay Certification</h2>
+      <h1>Residency Certificate</h1>
+    </div>
+  </section>
+
+  <section class="form-box">
+    <div class="form1">
+      <div>
+        <h2>First Name*</h2>
+        <input class="input" type="text" placeholder="Enter your first name" pattern="[A-Za-z\s\-']+"
+          title="Letters only, no numbers" required />
+      </div>
+      <div>
+        <h2>Middle Name*</h2>
+        <input class="input" type="text" placeholder="Enter your middle name" pattern="[A-Za-z\s\-']+"
+          title="Letters only, no numbers" required />
+      </div>
+      <div>
+        <h2>Last Name*</h2>
+        <input class="input" type="text" placeholder="Enter your last name" pattern="[A-Za-z\s\-']+"
+          title="Letters only, no numbers" required />
+      </div>
+    </div>
+    <div class="form2">
+      <div>
+        <h2>Address*</h2>
+        <input class="input" type="text" placeholder="purok, barangay, municipality, province" required />
+      </div>
+      <div>
+        <h2>Age*</h2>
+        <input class="input" type="number" min="1" max="150" placeholder="20" required />
+      </div>
+      <div>
+        <h2>Years of Stay*</h2>
+        <input class="input" type="number" min="0" placeholder="years" required />
+      </div>
+      <div>
+        <h2>Status*</h2>
+        <select class="input" required style="min-width:160px;">
+          <option value="">Select status</option>
+          <option>Single</option>
+          <option>Married</option>
+          <option>Widowed</option>
+          <option>Separated</option>
+          <option>Divorced</option>
+        </select>
+      </div>
+    </div>
+    <div class="form3">
+      <div>
+        <h2>Mobile Number*</h2>
+        <input class="input" type="tel" pattern="[0-9]{10,11}" placeholder="example: 09123456789"
+          title="10-11 digits only" required />
+      </div>
+      <div>
+        <h2>Email*</h2>
+        <input class="input-email" type="email" placeholder="example: maryjane@gmail.com" required />
+      </div>
+      <div>
+        <h2>Purpose*</h2>
+        <input type="text" name="Purpose" class="input" placeholder="Enter your purpose here" required />
+      </div>
+    </div>
+    <div class="submit-btn">
+      <button id="submit-btn">Submit</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-items">
+      <div class="footer-icons">
+        <a href="https://www.facebook.com/KapataganLaakDDO"><i class="fa-brands fa-facebook"></i> KAPATAGAN FACEBOOK
+        </a>
+        <a href="https://www.instagram.com/itsmeking03._/"><i class="fa-brands fa-instagram"></i> KAPATAGAN INSTAGRAM
+        </a>
+        <a href=""><i class="fa-duotone fa-solid fa-phone"></i> NO. 09534890986 </a>
+      </div>
+      <div class="footer-allRights">
+        <h2 style="font-weight: bold;">© Start, 2025. All rights reserved.</h2>
+      </div>
+    </div>
+  </footer>
+
+  <div class="loader-wrapper">
+    <div class="loader"></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="loader.js"></script>
+  <script type="module" src="formsubmit.js"></script>
+  <script src="landingPage.js"></script>
+  <script>
+    const hamburgerMenu = document.querySelector(".hamburger-menu");
+    const sidebar = document.querySelector(".sidebar");
+    const exitbutton = document.querySelector(".exit-btn");
+
+    hamburgerMenu.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+    });
+
+    exitbutton.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+    });
+  </script>
+</body>
+
+</html>

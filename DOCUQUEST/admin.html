@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOCUQUEST – Admin Dashboard</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/LOGO.PNG" type="image/png">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="toast.css" />
+  <link rel="icon" type="image/png" href="assets/Admin.png">
+
+<body>
+  <!-- Header -->
+  <div class="text-top">
+    <img src="assets/Admin.png" alt="Logo" />
+    <h1>BRGY. KAPATAGAN – Admin Dashboard</h1>
+  </div>
+
+  <div class="admin-items">
+    <!-- Sidebar -->
+    <div class="sideMenu">
+      <div class="side-text"><button onclick="showSection('dashboard')"><i class="fa-solid fa-desktop"></i>
+          Dashboard</button></div>
+      <div class="side-text"><button onclick="showSection('resident')"><i class="fa-solid fa-users"></i> Resident
+          Records</button></div>
+      <div class="side-text"><button onclick="showSection('request')"><i class="fa-solid fa-envelope"></i>
+          Requests</button></div>
+      <div class="side-text"><button onclick="showSection('history')"><i class="fa-solid fa-clock-rotate-left"></i>
+          History</button></div>
+      <div class="side-text"><button onclick="showSection('events')"><i class="fa-solid fa-calendar-days"></i>
+          Events</button></div>
+      <div class="side-text"><button onclick="window.location.href='index.html'"><i
+            class="fa-solid fa-right-from-bracket"></i> Log out</button></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard">
+      <!-- Dashboard Section -->
+      <div id="dashboard" class="section active">
+        <div class="card resident-rec">
+          <h2>Resident Records Summary</h2>
+          <div class="resident-box">
+            <div class="resident-items">
+              <div class="circle" id="dashboardPopulationCount">0</div>
+              <h3>Population</h3>
+            </div>
+            <div class="resident-items">
+              <div class="circle" id="dashboardMaleCount">0</div>
+              <h3>Male</h3>
+            </div>
+            <div class="resident-items">
+              <div class="circle" id="dashboardFemaleCount">0</div>
+              <h3>Female</h3>
+            </div>
+            <div class="resident-items">
+              <div class="circle" id="dashboardVoterCount">0</div>
+              <h3>Registered Voters</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="card request-message">
+          <h2>Latest Requests</h2>
+          <div class="scrollable" id="latestRequests">
+            <p>Loading recent requests...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ Barangay Events (Dashboard Calendar) -->
+      <section id="adminEventsSection" style="margin-top: 30px;">
+        <h2 style="color:#2E7D32;">📅 Barangay Events</h2>
+        <div class="admin-calendar-wrapper">
+          <div class="calendar-header">
+            <button class="cal-nav" id="dashPrevMonth" aria-label="Previous month"><i
+                class="fa-solid fa-chevron-left"></i></button>
+            <div class="calendar-month" id="dashMonthLabel">Loading...</div>
+            <button class="cal-nav" id="dashNextMonth" aria-label="Next month"><i
+                class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <div class="calendar-grid" id="dashCalendarGrid"></div>
+        </div>
+        <div class="day-panel admin-day-panel">
+          <div class="day-panel__header">
+            <h3 id="dashSelectedDateLabel">Select a day to view events</h3>
+            <p class="day-panel__note">Click any date to view events for that day.</p>
+          </div>
+          <div class="day-events" id="dashDayEvents">
+            <p class="muted">Loading events...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resident Records Section -->
+      <div id="resident" class="section">
+        <div class="card resident-rec">
+          <h2>Resident Records Summary</h2>
+          <div class="resident-box">
+            <div class="resident-items">
+              <div class="circle" id="populationCount">0</div>
+              <h3>Population</h3>
+            </div>
+            <div class="resident-items">
+              <div class="circle" id="maleCount">0</div>
+              <h3>Male</h3>
+            </div>
+            <div class="resident-items">
+              <div class="circle" id="femaleCount">0</div>
+              <h3>Female</h3>
+            </div>
+            <div class="resident-items">
+              <div class="circle" id="voterCount">0</div>
+              <h3>Registered Voters</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Residents Table</h2>
+          <button class="add-btn" onclick="showAddResidentForm()"><i class="fas fa-plus"></i> Add Resident</button>
+
+          <div style="margin: 15px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <input type="text" id="searchResident" placeholder="Search residents by name..."
+              style="width: 300px; height: 35px; padding: 5px 10px; border: 1px solid #ccc; border-radius: 5px;"
+              onkeyup="searchResidents()">
+            <select id="statusFilter" onchange="searchResidents()"
+              style="height: 35px; padding: 5px 10px; border: 1px solid #ccc; border-radius: 5px;">
+              <option value="">All Status</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+
+          <div id="addResidentForm" style="display:none; margin-bottom:15px;">
+            <input type="text" id="firstName" placeholder="First Name" style="width: 25%; height: 30px;" />
+            <input type="text" id="middleName" placeholder="Middle Name" style="width: 20%; height: 30px;" />
+            <input type="text" id="lastName" placeholder="Last Name" style="width: 25%; height: 30px;" />
+            <input type="date" id="dateOfBirth" style="width: 18%; height: 30px;" />
+            <select id="gender" style="width: 15%; height: 30px;">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <input type="text" id="address" placeholder="Address" style="width: 25%; height: 30px;" />
+            <label><input type="checkbox" id="isVoter" /> Registered Voter</label>
+            <br>
+            <button class="add-btn" onclick="addResident()" style="margin-top:10px;">Save</button>
+
+          </div>
+
+          <table class="residents-table main-table">
+            <thead>
+              <tr>
+                <th>Last Name</th>
+                <th>First Name</th>
+                <th>Middle Name</th>
+                <th>Date of Birth</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Address</th>
+                <th>Registered Voter</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Dynamic rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Requests Section -->
+      <div id="request" class="section">
+        <div class="card request-message">
+          <h2>All Requests</h2>
+          <div class="scrollable" id="requestList">
+            <div class="request-card">
+              <p>Loading requests...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- History Section -->
+      <div id="history" class="section">
+        <div class="card request-message">
+          <h2>Archive (Accepted / Rejected)</h2>
+          <div style="margin:10px 0; display:flex; gap:8px; align-items:center;">
+            <input type="text" id="historySearch" placeholder="Search by name..."
+              style="width: 280px; height: 32px; padding: 6px 10px; border:1px solid #ccc; border-radius:8px;">
+            <button id="historySearchBtn" class="add-btn" style="margin:0; height:32px; padding:6px 12px;">
+              <i class="fa-solid fa-search"></i> Search
+            </button>
+          </div>
+          <div class="scrollable" id="historyList">
+            <div class="request-card">
+              <p>Loading history...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events Section -->
+      <section id="events" class="section">
+        <div class="card events">
+          <div class="event-header">
+            <div>
+              <h2>Barangay Events</h2>
+              <p style="margin:4px 0 0; color:#555;">Calendar view with inline edit & create</p>
+            </div>
+            <button class="add-btn" id="newEventBtn">+ New Event</button>
+          </div>
+
+          <form id="addEventForm" class="event-form" style="display:none; margin-top:10px;">
+            <input type="hidden" id="eventId" />
+            <p id="selectedDayLabel" class="muted" style="margin:0;"></p>
+            <div class="event-form__row">
+              <input type="text" id="eventTitle" placeholder="Event Title" required />
+              <input type="text" id="eventDescription" placeholder="Event Description" required />
+            </div>
+            <div class="event-form__row">
+              <input type="date" id="eventDate" required />
+              <input type="time" id="eventTime" required />
+              <input type="text" id="eventLocation" placeholder="Event Location" required />
+            </div>
+            <div class="event-form__row">
+              <input type="file" id="eventImage" accept="image/*" />
+            </div>
+            <div class="event-form__actions">
+              <button type="submit" class="add-btn" id="saveEventBtn">Save Event</button>
+              <button type="button" class="add-btn secondary" id="cancelEventBtn">Cancel</button>
+            </div>
+          </form>
+
+          <div class="admin-calendar-wrapper">
+            <div class="calendar-header">
+              <button class="cal-nav" id="adminPrevMonth" aria-label="Previous month"><i
+                  class="fa-solid fa-chevron-left"></i></button>
+              <div class="calendar-month" id="adminMonthLabel">Loading...</div>
+              <button class="cal-nav" id="adminNextMonth" aria-label="Next month"><i
+                  class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="calendar-grid" id="adminCalendarGrid"></div>
+          </div>
+
+          <div class="day-panel admin-day-panel">
+            <div class="day-panel__header">
+              <h3 id="adminSelectedDateLabel">Select a day to view events</h3>
+              <p class="day-panel__note">Click any date to edit, delete, or view details.</p>
+            </div>
+            <div class="day-events" id="adminDayEvents">
+              <p class="muted">Loading events...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Verify Modal -->
+  <div id="verifyModal"
+    style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:2000; align-items:center; justify-content:center;">
+    <div
+      style="background:#fff; border-radius:12px; padding:18px; max-width:720px; width:90%; position:relative; box-shadow:0 12px 30px rgba(0,0,0,0.2);">
+      <button id="closeVerifyModal"
+        style="position:absolute; top:10px; right:10px; background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
+      <div id="verifyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- History Detail Modal -->
+  <div id="historyModal"
+    style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:2000; align-items:center; justify-content:center;">
+    <div
+      style="background:#fff; border-radius:12px; padding:18px; max-width:720px; width:90%; position:relative; box-shadow:0 12px 30px rgba(0,0,0,0.2);">
+      <button id="closeHistoryModal"
+        style="position:absolute; top:10px; right:10px; background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
+      <div id="historyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Edit Resident Modal -->
+  <div id="editResidentModal"
+    style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:2000; align-items:center; justify-content:center;">
+    <div
+      style="background:#fff; border-radius:12px; padding:24px; max-width:600px; width:90%; position:relative; box-shadow:0 12px 30px rgba(0,0,0,0.2); max-height:90vh; overflow-y:auto;">
+      <button id="closeEditResidentModal"
+        style="position:absolute; top:10px; right:10px; background:none; border:none; font-size:24px; cursor:pointer; color:#666;">✕</button>
+      <h2 style="margin-top:0; margin-bottom:20px;">Edit Resident</h2>
+      <div id="editResidentModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+
+      // ✅ Hide adminEventsSection except when Dashboard is active
+      const adminEvents = document.getElementById('adminEventsSection');
+      if (id === 'dashboard') {
+        adminEvents.style.display = 'block';
+      } else {
+        adminEvents.style.display = 'none';
+      }
+    }
+
+    function showAddResidentForm() {
+      const form = document.getElementById('addResidentForm');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Hide adminEventsSection on initial load if not dashboard
+    window.addEventListener('DOMContentLoaded', () => {
+      const adminEvents = document.getElementById('adminEventsSection');
+      adminEvents.style.display = 'block'; // visible initially since dashboard is active
+    });
+  </script>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Toast Notification -->
+  <div id="toast"></div>
+
+  <!-- Firebase & Custom JS -->
+  <script type="module" src="admin.js"></script>
+</body>
+
+</html>

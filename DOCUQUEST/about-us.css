@@ -1,0 +1,262 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Poppins";
+}
+.top {
+  width: 100%;
+  height: 150px;
+  background-color: var(--king-accent);
+  color: var(--king-accent);
+  justify-self: center;
+  text-align: center;
+}
+.text-top {
+  font-size: 70px;
+  padding-top: 28px;
+  font-weight: bold;
+  color: var(--king-white);
+}
+.hero {
+  width: 100%;
+  min-height: 500px;
+  padding: 40px 20px;
+  background: var(--king-accent);
+}
+.hero-items {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+.hero-text {
+  width: 100%;
+  max-width: 611px;
+  height: auto;
+  text-align: left;
+}
+.hero-text h2 {
+  color: rgb(27, 27, 27);
+  font-size: clamp(36px, 5vw, 70px);
+  font-weight: bold;
+  line-height: 1.2;
+  padding-top: 30px;
+}
+.hero-text p {
+  color: var(--king-text);
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.6;
+}
+.hero-img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0;
+  order: 0;
+}
+.hero-img img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.mission {
+  width: 100%;
+  min-height: 450px;
+  background-color: var(--king-primary);
+  text-align: center;
+  padding: 40px 20px;
+}
+.mission-text {
+  color: var(--king-accent);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.mission-text i {
+  font-size: clamp(48px, 6vw, 84px);
+  margin-bottom: 10px;
+}
+.mission-text h2 {
+  color: rgb(255, 255, 255);
+  font-size: clamp(36px, 5vw, 70px);
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.mission-text p {
+  color: var(--king-accent);
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.6;
+}
+.team {
+  width: 100%;
+  min-height: 700px;
+  padding: 40px 20px;
+  background: var(--king-accent);
+}
+.team-items {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 40px 20px;
+}
+.team-text h2 {
+  color: rgb(27, 27, 27);
+  font-size: clamp(36px, 5vw, 70px);
+  margin-bottom: 20px;
+}
+.team-text p {
+  color: var(--king-text);
+  font-size: clamp(16px, 2vw, 20px);
+  width: 100%;
+  max-width: 670px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+}
+.team-pics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.team-pics img {
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(132, 153, 79, 0.12);
+  width: 200px;
+  height: auto;
+  transition: transform 0.8s ease-out;
+}
+.team-pics img:hover {
+  transform: translate(-5px, -10px);
+}
+
+@media (max-width: 992px) {
+  .hero-items {
+    gap: 20px;
+  }
+
+  .mission-text {
+    padding: 20px;
+  }
+
+  .team-pics {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .top {
+    height: auto;
+    padding: 40px 20px;
+  }
+
+  .text-top {
+    font-size: clamp(36px, 8vw, 70px);
+    padding-top: 20px;
+  }
+
+  .hero-items {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .mission-text p {
+    padding: 0 20px;
+  }
+
+  .team-pics img {
+    max-width: 150px;
+  }
+
+  .hero-img {
+    max-width: 250px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-text h2,
+  .mission-text h2,
+  .team-text h2 {
+    font-size: 32px;
+  }
+
+  .hero-text p,
+  .mission-text p,
+  .team-text p {
+    font-size: 16px;
+  }
+
+  .team-pics img {
+    max-width: 120px;
+  }
+
+  .hero-img {
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 375px) {
+  .hero-text h2,
+  .mission-text h2,
+  .team-text h2 {
+    font-size: 28px;
+  }
+
+  .hero-text p,
+  .mission-text p,
+  .team-text p {
+    font-size: 14px;
+  }
+
+  .team-pics img {
+    max-width: 100px;
+  }
+
+  .hero-img {
+    max-width: 180px;
+  }
+}
+
+/* King of Theme palette */
+:root {
+  --king-primary: #0047AB;
+  --king-accent: #C9A54A;
+  --king-orange: #fcb53b;
+  --king-green: #39B54A;
+  --king-bg: #ffe797;
+  --king-text: #333;
+  --king-white: #ffffff;
+}
+
+body {
+  background: var(--king-bg);
+  color: var(--king-text);
+}
+
+.button,
+button,
+.btn {
+  background: #f6ae2d;
+}
+
+.button,
+button,
+.btn {
+  background: #339af0;
+  color: white;
+}

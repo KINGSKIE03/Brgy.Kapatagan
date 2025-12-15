@@ -1,0 +1,158 @@
+footer {
+  background-color: var(--king-primary);
+  color: #ffe797;
+  padding: 20px;
+  text-align: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: auto;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  color: var(--king-accent);
+}
+
+.footer-icons {
+  font-size: 1em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgb(255, 255, 255);
+}
+
+.footer-icons a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-icons a:hover {
+  color: #ffeb00;
+}
+
+.footer-icons i {
+  font-size: 1.2em;
+  color: #ffffff;
+}
+
+.footer-icons h2 {
+  font-size: 1em;
+  margin: 0;
+  color: #fcb53b;
+}
+
+.footer-allRights {
+  font-size: 1em;
+}
+
+.footer-allRights h2 {
+  font-size: 1em;
+  margin: 0;
+}
+
+/* Media Queries */
+@media screen and (max-width: 768px) {
+  .footer-icons {
+    font-size: 0.9em;
+  }
+
+  .footer-icons i {
+    font-size: 1.1em;
+  }
+
+  .footer-icons h2,
+  .footer-allRights h2 {
+    font-size: 0.9em;
+  }
+}
+
+@media screen and (max-width: 375px) {
+  .footer-icons {
+    font-size: 0.85em;
+  }
+
+  .footer-icons i {
+    font-size: 1em;
+  }
+
+  .footer-icons h2,
+  .footer-allRights h2 {
+    font-size: 0.85em;
+  }
+}
+
+/* DocuQuest theme overrides */
+:root {
+  --docuquest-primary: #0d6efd;
+  --docuquest-accent: #f6ae2d;
+  --docuquest-bg: #f7f9fb;
+  --docuquest-text: #1b1b1b;
+}
+body {
+  background: #f7f9fb;
+  color: #1b1b1b;
+}
+
+.button,
+button,
+.btn {
+  background: #f6ae2d;
+}
+
+/* Blue theme override */
+:root {
+  --docuquest-primary: #0d6efd;
+  --docuquest-accent: #339af0;
+  --docuquest-bg: #f0f6ff;
+  --docuquest-text: #0a0a0a;
+}
+body {
+  background: #f0f6ff;
+  color: #0a0a0a;
+}
+
+.button,
+button,
+.btn {
+  background: #339af0;
+  color: white;
+}
+
+/* King of Theme palette */
+:root {
+  --king-primary: #0047AB;
+  --king-accent: #C9A54A;
+  --king-orange: #fcb53b;
+  --king-green: #39B54A;
+  --king-bg: #ffe797;
+  --king-text: #333;
+  --king-white: #ffffff;
+}
+
+footer {
+  background: var(--king-primary);
+  color: var(--king-accent);
+}
+
+.footer-icons i {
+  color: rgb(255, 255, 255);
+}
+
+.footer-allRights h2,
+.footer-icons h2 {
+  color: var(--king-accent);
+}
